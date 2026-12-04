@@ -28,6 +28,18 @@
         "pages": [
           "Simplify-Class-Tracker"
         ]
+      },
+      {
+        "group": "About",
+        "pages": [
+          "untitled-page"
+        ]
+      },
+      {
+        "group": "Accessibility",
+        "pages": [
+          "untitled-page-2"
+        ]
       }
     ],
     "global": {
