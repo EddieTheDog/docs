@@ -13,7 +13,9 @@
       "class-tracker",
       {
         "group": "Get Started",
-        "pages": []
+        "pages": [
+          "untitled-page"
+        ]
       },
       {
         "group": "Customize",
@@ -23,7 +25,9 @@
       },
       {
         "group": "Settings",
-        "pages": []
+        "pages": [
+          "untitled-page-2"
+        ]
       }
     ],
     "global": {
