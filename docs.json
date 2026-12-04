@@ -41,7 +41,8 @@
       {
         "group": "About",
         "pages": [
-          "untitled-page"
+          "untitled-page",
+          "clock"
         ]
       },
       {
