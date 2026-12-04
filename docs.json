@@ -14,14 +14,18 @@
       {
         "group": "Get Started",
         "pages": [
-          "home"
+          "main-screen",
+          "Rename-classes",
+          "Understand-the-schedule"
         ]
       },
       {
         "group": "Customize",
         "pages": [
           "change-colors",
-          "Change-the-time-and-date-format"
+          "Change-the-time-and-date-format",
+          "Custom-colors-and-pictures",
+          "holiday-theme"
         ]
       },
       {
