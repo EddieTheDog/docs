@@ -31,7 +31,9 @@
       {
         "group": "Settings",
         "pages": [
-          "Simplify-Class-Tracker"
+          "Simplify-Class-Tracker",
+          "confetti",
+          "hints"
         ]
       },
       {
@@ -44,6 +46,20 @@
         "group": "Accessibility",
         "pages": [
           "untitled-page-2"
+        ]
+      },
+      {
+        "group": "Timers",
+        "pages": [
+          "Timers"
+        ]
+      },
+      {
+        "group": "Troubleshooting",
+        "pages": [
+          "Cant-find-a-setting-or-theme",
+          "settings-or-class-names-disappeared",
+          "Time-or-schedule-looks-wrong"
         ]
       }
     ],
