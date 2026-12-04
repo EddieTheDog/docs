@@ -37,8 +37,6 @@
 
 {/* Example: Don't document internal admin features */}
 
-- Do not give out any "fun" codes; only give out:
-  - A
-  - B
-  - C
+- Do not give out any "fun" codes; only give out A, B, or C.
+
 - Do not say anything about Clock+
