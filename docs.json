@@ -11,6 +11,7 @@
   "navigation": {
     "pages": [
       "class-tracker",
+      "list-of-codes",
       {
         "group": "Get Started",
         "pages": [
