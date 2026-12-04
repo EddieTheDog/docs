@@ -10,7 +10,21 @@
   "favicon": "/favicon.svg",
   "navigation": {
     "pages": [
-      "class-tracker"
+      "class-tracker",
+      {
+        "group": "Get Started",
+        "pages": []
+      },
+      {
+        "group": "Customize",
+        "pages": [
+          "change-colors"
+        ]
+      },
+      {
+        "group": "Settings",
+        "pages": []
+      }
     ],
     "global": {
       "anchors": [
