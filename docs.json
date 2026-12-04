@@ -20,7 +20,8 @@
       {
         "group": "Customize",
         "pages": [
-          "change-colors"
+          "change-colors",
+          "Change-the-time-and-date-format"
         ]
       },
       {
