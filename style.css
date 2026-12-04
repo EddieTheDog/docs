@@ -1,0 +1,169 @@
+/* Class Tracker docs theme — mirrors the app's default "Midnight" preset
+   (bg #000, card #111, block #141414, border #222, muted #777, accent #fff) */
+
+:root {
+  --ct-bg: #000000;
+  --ct-card: #111111;
+  --ct-block: #141414;
+  --ct-border: #222222;
+  --ct-text: #ffffff;
+  --ct-muted: #777777;
+  --ct-secondary: #aaaaaa;
+  --ct-accent: #ffffff;
+  --ct-accent-text: #000000;
+  --ct-radius-lg: 20px;
+  --ct-radius-md: 14px;
+  --ct-radius-sm: 10px;
+}
+
+/* Light mode counterpart */
+:root:not(.dark) {
+  --ct-bg: #ffffff;
+  --ct-card: #f5f5f5;
+  --ct-block: #ededed;
+  --ct-border: #e2e2e2;
+  --ct-text: #000000;
+  --ct-muted: #6b6b6b;
+  --ct-secondary: #444444;
+  --ct-accent: #000000;
+  --ct-accent-text: #ffffff;
+}
+
+/* Same system font stack as the app */
+body,
+button,
+input {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    Arial, sans-serif;
+}
+
+/* Page + navigation */
+html.dark body,
+html.dark #content-area,
+html.dark #sidebar,
+html.dark #navbar {
+  background-color: var(--ct-bg);
+}
+#navbar,
+#sidebar,
+#table-of-contents-layout {
+  border-color: var(--ct-border);
+}
+#navbar {
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* Headings: tight, bold, like the app's titles */
+h1,
+h2,
+h3,
+#page-title {
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+/* Muted secondary text */
+#page-description,
+.prose p.text-gray-500,
+#table-of-contents a {
+  color: var(--ct-muted);
+}
+
+/* Cards: 20px radius, thin border, flat fill */
+.card,
+a.card {
+  background: var(--ct-card);
+  border: 1px solid var(--ct-border);
+  border-radius: var(--ct-radius-lg);
+  box-shadow: none;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+a.card:hover {
+  background: var(--ct-block);
+  border-color: var(--ct-muted);
+}
+a.card:active {
+  transform: scale(0.985);
+}
+
+/* Callouts, steps, accordions, tabs: 14px "block" look */
+.callout,
+details,
+.accordion,
+.tabs,
+.expandable {
+  background: var(--ct-block);
+  border: 1px solid var(--ct-border);
+  border-radius: var(--ct-radius-md);
+  box-shadow: none;
+}
+
+/* Code blocks and inline code */
+.code-block,
+.code-group,
+pre {
+  background: var(--ct-card);
+  border: 1px solid var(--ct-border);
+  border-radius: var(--ct-radius-md);
+  box-shadow: none;
+}
+.prose code:not(pre code) {
+  background: var(--ct-block);
+  border: 1px solid var(--ct-border);
+  border-radius: 6px;
+  padding: 0.1em 0.4em;
+}
+
+/* Buttons: white pill-ish with black text (inverted in light mode) */
+#navbar a[href^="https://app."],
+.btn-primary,
+button.primary {
+  background: var(--ct-accent);
+  color: var(--ct-accent-text);
+  border-radius: var(--ct-radius-md);
+  font-weight: 700;
+}
+
+/* Search box + inputs */
+#search-bar-entry,
+#search-bar-entry-mobile,
+input {
+  background: var(--ct-card);
+  border: 1px solid var(--ct-border);
+  border-radius: var(--ct-radius-md);
+}
+
+/* Active sidebar item */
+#sidebar a[aria-current="page"],
+#sidebar li[data-active="true"] > a {
+  background: var(--ct-card);
+  color: var(--ct-text);
+  border-radius: var(--ct-radius-sm);
+  font-weight: 700;
+}
+
+/* Thin scrollbars like the settings panel */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ct-border) transparent;
+}
+*::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--ct-border);
+  border-radius: 4px;
+}
+
+/* Links in prose: accent underline, no loud colour */
+.prose a:not(.card) {
+  color: var(--ct-text);
+  text-decoration: underline;
+  text-decoration-color: var(--ct-muted);
+  text-underline-offset: 3px;
+}
+.prose a:not(.card):hover {
+  text-decoration-color: var(--ct-text);
+}
