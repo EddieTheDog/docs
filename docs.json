@@ -101,7 +101,8 @@
   "contextual": {
     "options": [
       "copy",
-      "assistant"
+      "assistant",
+      "download-pdf"
     ]
   },
   "appearance": {
@@ -119,5 +120,6 @@
   },
   "metadata": {
     "timestamp": true
-  }
+  },
+  "description": "Track your Classes"
 }
