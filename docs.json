@@ -42,7 +42,8 @@
         "group": "About",
         "pages": [
           "untitled-page",
-          "clock"
+          "clock",
+          "credits"
         ]
       },
       {
