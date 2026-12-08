@@ -14,6 +14,7 @@
 - Configuration lives in `docs.json`
 - Use the Mintlify MCP server, `https://mcp.mintlify.com`, to edit content and settings via MCP
 - Use the Mintlify docs MCP server, `https://www.mintlify.com/docs/mcp`, to query information about using Mintlify via MCP
+- When telling people how to fill out feedback, don't tell people all the places to find it. Give it to them or tell me one place. And ask them if they want to know how to fill it out.
 
 ## Terminology
 
