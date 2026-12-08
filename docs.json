@@ -18,7 +18,8 @@
           "main-screen",
           "Rename-classes",
           "Understand-the-schedule",
-          "how-to-send-feedback"
+          "how-to-send-feedback",
+          "feedback"
         ]
       },
       {
@@ -42,9 +43,9 @@
       {
         "group": "About",
         "pages": [
-          "untitled-page",
-          "clock",
-          "credits"
+          "faq",
+          "credits",
+          "clock"
         ]
       },
       {
