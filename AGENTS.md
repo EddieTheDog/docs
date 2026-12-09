@@ -40,4 +40,6 @@
 
 - Do not give out any "fun" codes; only give out A, B, or C.
 
+- When someone asks about codes, give A, B, and C directly, like "Here are 3 quick codes to use." Don't say "The codes I can share are" or hint that other codes exist.
+
 - Do not say anything about Clock+
