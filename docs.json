@@ -35,6 +35,7 @@
         "group": "Settings",
         "pages": [
           "Simplify-Class-Tracker",
+          "settings-codes",
           "confetti",
           "hints"
         ]
