@@ -124,5 +124,10 @@
   "metadata": {
     "timestamp": true
   },
-  "description": "Track your Classes"
+  "description": "Track your Classes",
+  "seo": {
+    "organization": {
+      "name": "Class Tracker"
+    }
+  }
 }
