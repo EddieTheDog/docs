@@ -160,6 +160,7 @@ input {
 /* Links in prose: accent underline, no loud colour */
 .prose a:not(.card) {
   color: var(--ct-text);
+  font-weight: inherit;
   text-decoration: underline;
   text-decoration-color: var(--ct-muted);
   text-underline-offset: 3px;
