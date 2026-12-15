@@ -52,8 +52,11 @@
       {
         "group": "Accessibility",
         "pages": [
+          "accessibility",
           "easier-to-read-text",
-          "accessible-themes"
+          "bigger-clock-and-countdown",
+          "accessible-themes",
+          "reduce-motion"
         ]
       },
       {
