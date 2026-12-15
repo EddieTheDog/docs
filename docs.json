@@ -34,6 +34,7 @@
       {
         "group": "Settings",
         "pages": [
+          "settings-overview",
           "Simplify-Class-Tracker",
           "settings-codes",
           "confetti",
@@ -51,7 +52,8 @@
       {
         "group": "Accessibility",
         "pages": [
-          "easier-to-read-text"
+          "easier-to-read-text",
+          "accessible-themes"
         ]
       },
       {
