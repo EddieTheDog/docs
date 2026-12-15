@@ -16,8 +16,11 @@
         "group": "Get Started",
         "pages": [
           "main-screen",
+          "countdown",
           "Rename-classes",
           "Understand-the-schedule",
+          "special-days",
+          "pacific-time",
           "how-to-send-feedback"
         ]
       },
@@ -37,6 +40,7 @@
           "settings-overview",
           "Simplify-Class-Tracker",
           "settings-codes",
+          "use-on-another-device",
           "confetti",
           "hints"
         ]
@@ -45,6 +49,7 @@
         "group": "About",
         "pages": [
           "faq",
+          "glossary",
           "credits",
           "clock"
         ]
