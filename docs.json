@@ -147,6 +147,16 @@
   },
   "redirects": [
     {
+      "source": "new-clock",
+      "destination": "https://sites.google.com/westmarkschool.org/class-clock",
+      "permanent": false
+    },
+    {
+      "source": "/go-clock",
+      "destination": "https://sites.google.com/westmarkschool.org/class-clock",
+      "permanent": true
+    },
+    {
       "source": "/class-tracker",
       "destination": "/"
     },
