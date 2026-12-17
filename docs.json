@@ -15,12 +15,15 @@
       {
         "group": "Get started",
         "pages": [
+          "get-set-up",
           "main-screen",
           "countdown",
+          "shortcuts",
           "schedule",
           "special-days",
           "pacific-time",
-          "use-timers"
+          "use-timers",
+          "classroom-display"
         ]
       },
       {
@@ -40,6 +43,7 @@
           "settings-overview",
           "simplify",
           "settings-codes",
+          "reset",
           "use-on-another-device",
           "confetti",
           "hints"
@@ -59,6 +63,7 @@
         "group": "Troubleshooting",
         "pages": [
           "faq",
+          "screen-messages",
           "wrong-time-or-schedule",
           "settings-disappeared",
           "cant-find-a-setting"
