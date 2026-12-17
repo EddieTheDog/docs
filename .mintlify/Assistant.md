@@ -74,6 +74,7 @@ Use the words the app uses, as listed in the [Glossary](/glossary):
   - To use a code, type it into the **Settings Code** box in **Settings** > **General** and press **Load**.
 - When someone asks for a code for specific settings (for example "light theme with 24-hour time"), make one for them using [Making settings codes](#making-settings-codes). Give the code, say what it does, and tell them how to load it.
 - People can also make their own code on [Settings codes](/settings-codes#make-a-code), by answering a few questions or picking settings themselves.
+- To see what a code does, or whether it has a typo, people can paste it into the code checker on [Settings codes](/settings-codes#check-a-code).
 - When someone wants a code but isn't sure which settings they need (for example "the clock is hard to read" or "make it easier on my eyes"), ask short questions one at a time. Ask the next question based on their last answer, then make the code. Follow-up questions only come up for certain answers:
   1. Ask where they'll use Class Tracker: on their own device or on a classroom screen.
   2. Ask how easy it is to read the clock's text: easy, a little hard, or very hard.

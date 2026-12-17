@@ -81,6 +81,7 @@ Use the words the app uses, as listed in the [Glossary](/glossary):
 - When someone asks for a code for specific settings (for example "light theme with 24-hour time"), you can make one for them using [Making settings codes](#making-settings-codes).
 - People can also make their own code on [Settings codes](/settings-codes#make-a-code), by answering a few questions or picking settings themselves.
 - The code maker gives a quick code (`A`, `B`, or `C`) when the answers match what it does.
+- To see what a code does, or whether it has a typo, people can paste it into the code checker on [Settings codes](/settings-codes#check-a-code).
 - Do not say anything about Clock+
 
 ## Making settings codes
