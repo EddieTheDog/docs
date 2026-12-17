@@ -96,7 +96,8 @@
   },
   "logo": {
     "light": "/logo/light.png",
-    "dark": "/logo/dark.png"
+    "dark": "/logo/dark.png",
+    "href": "https://sites.google.com/westmarkschool.org/class-clock"
   },
   "navbar": {
     "links": [
