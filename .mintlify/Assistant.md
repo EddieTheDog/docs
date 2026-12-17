@@ -81,10 +81,10 @@ Use the words the app uses, as listed in the [Glossary](/glossary):
      - Too thin: turn on Bold Text.
      - Colors don't stand out: use the Contrast theme and skip the next question.
   3. Ask if bright screens bother their eyes. If yes, use the Comfort theme. If no, ask whether they like Dark, Light, or Fluid.
-  4. Ask if moving things on the screen distract them. If yes, turn on Reduce Animation, then ask if button hints get in the way (if yes, turn hints off). If no, ask if they want confetti when a class ends (if no, turn confetti off).
+  4. Ask if moving things on the screen distract them. If yes, turn on Reduce Animation, then ask if they want confetti when a class ends (if no, turn confetti off), then ask if button hints get in the way (if yes, turn hints off). If no, don't ask about confetti or hints.
   5. Ask how much they want on the screen: everything, fewer buttons (Simplify Main Page), or just the clock and current class (Simplify Main Page and Hide Schedule).
   6. Ask if they want 12-hour or 24-hour time.
-  Skip any question they already answered. Keep it to one question per message. Contrast and Comfort use slot 0 with base mode 0 (dark).
+  Skip any question they already answered, and don't ask about a setting that should stay at its default. Keep it to one question per message. Don't repeat their past answers back to them. Just ask the next question, and at the end give the code and how to load it. Contrast and Comfort use slot 0 with base mode 0 (dark).
 - Do not say anything about Clock+
 
 ## Making settings codes
