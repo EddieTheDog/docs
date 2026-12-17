@@ -10,48 +10,39 @@
   "favicon": "/favicon.png",
   "navigation": {
     "pages": [
-      "class-tracker",
+      "index",
       "code",
       {
-        "group": "Get Started",
+        "group": "Get started",
         "pages": [
           "main-screen",
           "countdown",
-          "Rename-classes",
-          "Understand-the-schedule",
+          "schedule",
           "special-days",
           "pacific-time",
-          "how-to-send-feedback"
+          "use-timers"
         ]
       },
       {
         "group": "Customize",
         "pages": [
+          "rename-a-class",
           "change-colors",
-          "Change-the-time-and-date-format",
-          "Custom-colors-and-pictures",
+          "custom-colors",
           "holiday-theme",
-          "holiday-scenes"
+          "holiday-scenes",
+          "time-and-date-format"
         ]
       },
       {
         "group": "Settings",
         "pages": [
           "settings-overview",
-          "Simplify-Class-Tracker",
+          "simplify",
           "settings-codes",
           "use-on-another-device",
           "confetti",
           "hints"
-        ]
-      },
-      {
-        "group": "About",
-        "pages": [
-          "faq",
-          "glossary",
-          "credits",
-          "clock"
         ]
       },
       {
@@ -65,17 +56,21 @@
         ]
       },
       {
-        "group": "Timers",
+        "group": "Troubleshooting",
         "pages": [
-          "Timers"
+          "faq",
+          "wrong-time-or-schedule",
+          "settings-disappeared",
+          "cant-find-a-setting"
         ]
       },
       {
-        "group": "Troubleshooting",
+        "group": "About",
         "pages": [
-          "Cant-find-a-setting-or-theme",
-          "settings-or-class-names-disappeared",
-          "Time-or-schedule-looks-wrong"
+          "glossary",
+          "send-feedback",
+          "credits",
+          "clock"
         ]
       }
     ],
@@ -139,5 +134,51 @@
     "organization": {
       "name": "Class Tracker"
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/class-tracker",
+      "destination": "/"
+    },
+    {
+      "source": "/Cant-find-a-setting-or-theme",
+      "destination": "/cant-find-a-setting"
+    },
+    {
+      "source": "/Change-the-time-and-date-format",
+      "destination": "/time-and-date-format"
+    },
+    {
+      "source": "/Custom-colors-and-pictures",
+      "destination": "/custom-colors"
+    },
+    {
+      "source": "/Rename-classes",
+      "destination": "/rename-a-class"
+    },
+    {
+      "source": "/Simplify-Class-Tracker",
+      "destination": "/simplify"
+    },
+    {
+      "source": "/Time-or-schedule-looks-wrong",
+      "destination": "/wrong-time-or-schedule"
+    },
+    {
+      "source": "/Timers",
+      "destination": "/use-timers"
+    },
+    {
+      "source": "/Understand-the-schedule",
+      "destination": "/schedule"
+    },
+    {
+      "source": "/how-to-send-feedback",
+      "destination": "/send-feedback"
+    },
+    {
+      "source": "/settings-or-class-names-disappeared",
+      "destination": "/settings-disappeared"
+    }
+  ]
 }
