@@ -15,33 +15,6 @@ export const CodeGenerator = () => {
     contrast: [6, 0, 0],
     comfort: [7, 0, 0],
   };
-  const THEME_NAMES = {
-    dark: "Dark",
-    light: "Light",
-    fluid: "Fluid",
-    contrast: "Contrast",
-    comfort: "Comfort",
-  };
-  const SETTING_NAMES = {
-    0: "Text Size: Large",
-    1: "Text Size: Extra Large",
-    2: "Clock Size: Large",
-    3: "Clock Size: Extra Large",
-    4: "Timer Size: Large",
-    5: "Timer Size: Extra Large",
-    6: "Hints off",
-    8: "Date as DD/MM/YYYY",
-    9: "Confetti off",
-    11: "Bold Text",
-    12: "24-hour time",
-    13: "Low Contrast",
-    14: "Reduce Animation",
-    15: "Simplify: Main Page",
-    16: "Simplify: Schedule",
-    17: "Simplify: Settings",
-    18: "Simplify: Hide Schedule",
-  };
-
   const encode = (theme, wantedList) => {
     const wanted = new Set(wantedList);
     const body = [...(HEADERS[theme] || HEADERS.dark)];
@@ -130,7 +103,7 @@ export const CodeGenerator = () => {
     },
     {
       id: "confetti",
-      show: (a) => a.motion === "no",
+      show: (a) => a.motion === "yes",
       text: "Do you want confetti when a class ends?",
       options: [
         ["yes", "Yes"],
@@ -305,29 +278,21 @@ export const CodeGenerator = () => {
 
       {mode === "questions" ? (
         <div>
-          {answered.map((q) => {
-            const picked = q.options.find(([v]) => v === kept[q.id]);
-            return (
-              <div key={q.id} className="mb-2 flex flex-wrap items-center gap-2 text-sm">
-                <span className="text-gray-600 dark:text-gray-400">{q.text}</span>
-                <button
-                  type="button"
-                  className="font-medium text-gray-900 underline dark:text-gray-100"
-                  onClick={() => {
-                    const next = {};
-                    for (const v of visible) {
-                      if (v.id === q.id) break;
-                      if (kept[v.id] !== undefined) next[v.id] = kept[v.id];
-                    }
-                    setCopied(false);
-                    setAnswers(next);
-                  }}
-                >
-                  {picked ? picked[1] : ""} (change)
-                </button>
-              </div>
-            );
-          })}
+          {answered.length > 0 && (
+            <button
+              type="button"
+              className="mb-2 text-sm text-gray-600 underline dark:text-gray-400"
+              onClick={() => {
+                const last = answered[answered.length - 1];
+                const next = { ...kept };
+                delete next[last.id];
+                setCopied(false);
+                setAnswers(next);
+              }}
+            >
+              Back
+            </button>
+          )}
 
           {current ? (
             <div className="mt-4">
@@ -345,15 +310,7 @@ export const CodeGenerator = () => {
             </div>
           ) : (
             <div className="mt-4">
-              <p className="text-sm text-gray-900 dark:text-gray-100">
-                Your code sets these:
-              </p>
-              <ul className="mt-2 list-disc pl-5 text-sm text-gray-700 dark:text-gray-300">
-                <li>Theme: {THEME_NAMES[result.theme]}</li>
-                {result.wanted.map((id) => (
-                  <li key={id}>{SETTING_NAMES[id]}</li>
-                ))}
-              </ul>
+              <p className="text-base font-medium text-gray-900 dark:text-gray-100">Your code is ready.</p>
               {codeBox}
               <button
                 type="button"
