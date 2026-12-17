@@ -43,8 +43,20 @@ export const CodeGenerator = () => {
     return raw.match(/.{1,5}/g).join("-");
   };
 
-  // Questions. Each one can depend on earlier answers, so people see different questions.
+  // Questions. Most are follow-ups that only show up for certain earlier answers,
+  // so people see different questions.
+  const big = (a) => a.readWhy === "small" || a.readWhy === "all";
+  const classroom = (a) => a.use === "class";
+  const simpler = (a) => a.simple === "less" || a.simple === "clock" || a.classSchedule === "no";
   const QUESTIONS = [
+    {
+      id: "use",
+      text: "Where will you use Class Tracker?",
+      options: [
+        ["own", "On my own device"],
+        ["class", "On a classroom screen"],
+      ],
+    },
     {
       id: "read",
       text: "How easy is it for you to read the clock's text?",
@@ -67,19 +79,56 @@ export const CodeGenerator = () => {
     },
     {
       id: "far",
-      show: (a) => a.readWhy === "small" || a.readWhy === "all",
-      text: "Do you look at the clock from far away, like across a classroom?",
+      show: (a) => big(a) && !classroom(a) && a.read !== "hard",
+      text: "Do you look at the clock from far away?",
       options: [
         ["yes", "Yes"],
         ["no", "No, I'm close to the screen"],
       ],
     },
     {
+      id: "part",
+      show: (a) => a.far === "no",
+      text: "What's hardest to see?",
+      options: [
+        ["everything", "All the text"],
+        ["clock", "The clock"],
+        ["timer", "The countdown"],
+      ],
+    },
+    {
+      id: "thinBigger",
+      show: (a) => a.readWhy === "thin",
+      text: "Would bigger text help too?",
+      options: [
+        ["yes", "Yes"],
+        ["no", "No"],
+      ],
+    },
+    {
+      id: "colorWay",
+      show: (a) => a.readWhy === "colors" || a.readWhy === "all",
+      text: "Should the colors be stronger or softer?",
+      options: [
+        ["strong", "Stronger, so things stand out"],
+        ["soft", "Softer, so they're easy on my eyes"],
+      ],
+    },
+    {
       id: "bright",
-      show: (a) => a.readWhy !== "colors" && a.readWhy !== "all",
+      show: (a) => a.read !== undefined && !a.colorWay && a.readWhy !== "colors" && a.readWhy !== "all",
       text: "Do bright screens bother your eyes?",
       options: [
-        ["yes", "Yes, I want softer colors"],
+        ["yes", "Yes"],
+        ["no", "No"],
+      ],
+    },
+    {
+      id: "softText",
+      show: (a) => a.bright === "yes" || a.colorWay === "soft",
+      text: "Would softer text help too?",
+      options: [
+        ["yes", "Yes"],
         ["no", "No"],
       ],
     },
@@ -112,7 +161,7 @@ export const CodeGenerator = () => {
     },
     {
       id: "hints",
-      show: (a) => a.motion === "yes",
+      show: (a) => a.motion === "yes" && !classroom(a),
       text: "Do the hints that pop up on buttons get in your way?",
       options: [
         ["yes", "Yes, turn them off"],
@@ -121,11 +170,39 @@ export const CodeGenerator = () => {
     },
     {
       id: "simple",
+      show: (a) => a.use !== undefined && !classroom(a),
       text: "How much do you want on the screen?",
       options: [
         ["all", "Everything"],
         ["less", "Fewer buttons"],
         ["clock", "Just the clock and current class"],
+      ],
+    },
+    {
+      id: "classSchedule",
+      show: (a) => classroom(a),
+      text: "Should the classroom screen show today's schedule?",
+      options: [
+        ["yes", "Yes"],
+        ["no", "No, just the clock and current class"],
+      ],
+    },
+    {
+      id: "rename",
+      show: (a) => simpler(a),
+      text: "Will you rename your classes?",
+      options: [
+        ["yes", "Yes"],
+        ["no", "No"],
+      ],
+    },
+    {
+      id: "basicSettings",
+      show: (a) => simpler(a),
+      text: "Do you only need the basic settings?",
+      options: [
+        ["yes", "Yes, hide the extra ones"],
+        ["no", "No, show them all"],
       ],
     },
     {
@@ -136,27 +213,56 @@ export const CodeGenerator = () => {
         ["24", "24-hour, like 14:30"],
       ],
     },
+    {
+      id: "date",
+      show: (a) => a.time === "24",
+      text: "How do you like to see the date?",
+      options: [
+        ["mdy", "Month first, like 11/01/2026"],
+        ["dmy", "Day first, like 01/11/2026"],
+      ],
+    },
   ];
 
   const fromAnswers = (a) => {
     const wanted = [];
     let theme = "dark";
-    const small = a.readWhy === "small" || a.readWhy === "all";
-    if (small) {
-      if (a.read === "hard" || a.far === "yes") wanted.push(1, 3, 5);
+    const extra = a.read === "hard" || a.far === "yes" || classroom(a);
+    if (big(a)) {
+      if (extra) wanted.push(1, 3, 5);
+      else if (a.part === "clock") wanted.push(2);
+      else if (a.part === "timer") wanted.push(4);
+      else wanted.push(0, 2, 4);
+    }
+    if (a.thinBigger === "yes") {
+      if (a.read === "hard") wanted.push(1, 3, 5);
       else wanted.push(0, 2, 4);
     }
     if (a.readWhy === "thin" || a.readWhy === "all") wanted.push(11);
-    if (a.readWhy === "colors" || a.readWhy === "all") theme = "contrast";
-    else if (a.bright === "yes") theme = "comfort";
+    if (a.colorWay === "strong") theme = "contrast";
+    else if (a.colorWay === "soft" || a.bright === "yes") theme = "comfort";
     else if (a.look) theme = a.look;
+    if (a.softText === "yes") wanted.push(13);
     if (a.motion === "yes") wanted.push(14);
     if (a.confetti === "no") wanted.push(9);
     if (a.hints === "yes") wanted.push(6);
     if (a.simple === "less") wanted.push(15);
-    if (a.simple === "clock") wanted.push(15, 18);
+    if (a.simple === "clock" || a.classSchedule === "no") wanted.push(15, 18);
+    if (a.rename === "no") wanted.push(16);
+    if (a.basicSettings === "yes") wanted.push(17);
     if (a.time === "24") wanted.push(12);
+    if (a.date === "dmy") wanted.push(8);
     return { theme, wanted };
+  };
+
+  // Use a quick code when the answers match what it does.
+  const quickCode = ({ theme, wanted }) => {
+    if (theme !== "dark") return null;
+    const key = [...new Set(wanted)].sort((x, y) => x - y).join(",");
+    if (key === "") return "A";
+    if (key === "15,16,17,18") return "B";
+    if (key === "1,3,5,11") return "C";
+    return null;
   };
 
   const [mode, setMode] = useState("questions");
@@ -201,7 +307,8 @@ export const CodeGenerator = () => {
   };
 
   const result = mode === "questions" ? fromAnswers(kept) : { theme, wanted: manualWanted() };
-  const code = encode(result.theme, result.wanted);
+  const quick = mode === "questions" ? quickCode(result) : null;
+  const code = quick || encode(result.theme, result.wanted);
 
   const copy = () => {
     if (navigator.clipboard) {
@@ -310,7 +417,9 @@ export const CodeGenerator = () => {
             </div>
           ) : (
             <div className="mt-4">
-              <p className="text-base font-medium text-gray-900 dark:text-gray-100">Your code is ready.</p>
+              <p className="text-base font-medium text-gray-900 dark:text-gray-100">
+                {quick ? "Here's a quick code to use." : "Your code is ready."}
+              </p>
               {codeBox}
               <button
                 type="button"
