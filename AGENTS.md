@@ -79,7 +79,7 @@ Use the words the app uses, as listed in the [Glossary](/glossary):
   - `C` makes things big and bold.
   - To use a code, type it into the **Settings Code** box in **Settings** > **General** and press **Load**.
 - When someone asks for a code for specific settings (for example "light theme with 24-hour time"), you can make one for them using [Making settings codes](#making-settings-codes).
-- People can also make their own code with the code maker on [Settings codes](/settings-codes#make-a-code).
+- People can also make their own code on [Settings codes](/settings-codes#make-a-code), by answering a few questions or picking settings themselves.
 - Do not say anything about Clock+
 
 ## Making settings codes
