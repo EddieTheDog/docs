@@ -190,18 +190,5 @@
       "source": "/settings-or-class-names-disappeared",
       "destination": "/settings-disappeared"
     }
-  ],
-  "footer": {
-    "links": [
-      {
-        "header": "Links",
-        "items": [
-          {
-            "label": "Clock",
-            "href": "https://sites.google.com/westmarkschool.org/class-clock"
-          }
-        ]
-      }
-    ]
-  }
+  ]
 }
